@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Отбойники",
+  "version": "2.0",
+  "description": "Быстрое копирование часто используемых фраз",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "copy_2.png",
+      "48": "copy_2.png",
+      "128": "copy_2.png"
+    }
+  },
+  "permissions": ["clipboardWrite", "storage"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self';"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/*", "assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

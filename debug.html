@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Быстрые фразы</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <h1 class="app-title">Быстрые фразы (Debug)</h1>
+            <button class="add-btn" id="addBtn" type="button" title="Добавить фразу">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Добавить
+            </button>
+        </header>
+
+        <main class="app-main">
+            <section class="phrase-list-section">
+                <div id="phraseList" class="phrase-list-container">
+                    <!-- Phrase list will be rendered here -->
+                </div>
+            </section>
+
+            <section class="add-form-section">
+                <div id="addFormContainer" class="add-form-container">
+                    <!-- Add form will be rendered here -->
+                </div>
+            </section>
+        </main>
+
+        <div id="modal" class="modal">
+            <!-- Modal content will be rendered here -->
+        </div>
+
+        <footer class="app-footer">
+            <div id="notification" class="notification"></div>
+        </footer>
+    </div>
+
+    <script>
+        console.log('=== DEBUG: Starting script loading ===');
+        
+        // Mock Chrome API for testing
+        if (!window.chrome) {
+            console.log('DEBUG: Setting up Chrome API mock');
+            window.chrome = {
+                storage: {
+                    sync: {
+                        get: (keys, callback) => {
+                            console.log('DEBUG: Chrome storage.get called');
+                            setTimeout(() => {
+                                callback({
+                                    phrases: [
+                                        {
+                                            id: 'debug1',
+                                            title: 'Тестовая фраза 1',
+                                            content: 'Это первая тестовая фраза для проверки.'
+                                        },
+                                        {
+                                            id: 'debug2', 
+                                            title: 'Тестовая фраза 2',
+                                            content: 'Вторая тестовая фраза с другим текстом.'
+                                        }
+                                    ]
+                                });
+                            }, 50);
+                        },
+                        set: (items, callback) => {
+                            console.log('DEBUG: Chrome storage.set called with:', items);
+                            setTimeout(() => {
+                                if (callback) callback();
+                            }, 50);
+                        }
+                    },
+                    onChanged: {
+                        addListener: () => {},
+                        removeListener: () => {}
+                    }
+                },
+                runtime: {
+                    lastError: null,
+                    getURL: path => `chrome-extension://test-id/${path}`,
+                    id: 'test-extension-id'
+                }
+            };
+        } else {
+            console.log('DEBUG: Chrome API already available');
+        }
+    </script>
+    
+    <!-- Load scripts with error handling -->
+    <script>
+        function loadScript(src, callback) {
+            console.log(`DEBUG: Loading script: ${src}`);
+            const script = document.createElement('script');
+            script.src = src;
+            script.onload = () => {
+                console.log(`DEBUG: Successfully loaded: ${src}`);
+                callback();
+            };
+            script.onerror = (error) => {
+                console.error(`DEBUG: Failed to load: ${src}`, error);
+                callback();
+            };
+            document.head.appendChild(script);
+        }
+
+        // Load scripts in order
+        loadScript('js/storage.js', () => {
+            loadScript('js/clipboard.js', () => {
+                loadScript('js/renderer.js', () => {
+                    loadScript('js/main.js', () => {
+                        console.log('DEBUG: All scripts loaded');
+                        
+                        // Check if app initialized
+                        setTimeout(() => {
+                            console.log('DEBUG: Checking app state...');
+                            console.log('DEBUG: window.phraseApp:', window.phraseApp);
+                            console.log('DEBUG: Phrases:', window.phraseApp ? window.phraseApp.phrases : 'Not loaded');
+                            
+                            if (window.phraseApp && window.phraseApp.phrases) {
+                                console.log('DEBUG: App initialized successfully with', window.phraseApp.phrases.length, 'phrases');
+                            } else {
+                                console.error('DEBUG: App failed to initialize properly');
+                            }
+                        }, 1000);
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

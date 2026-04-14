@@ -1,0 +1,39 @@
+{
+  "name": "otboyniki-extension",
+  "version": "2.0.0",
+  "description": "Быстрое копирование часто используемых фраз",
+  "main": "src/main.js",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint js/**/*.js src/**/*.js --ext .js",
+    "lint:fix": "eslint js/**/*.js src/**/*.js --ext .js --fix",
+    "format": "prettier --write \"js/**/*.js\" \"src/**/*.js\" \"*.html\" \"*.json\"",
+    "format:check": "prettier --check \"js/**/*.js\" \"src/**/*.js\" \"*.html\" \"*.json\"",
+    "validate": "npm run lint && npm run format:check",
+    "build": "npm run validate && node tools/build.js",
+    "dev": "npm run validate && npm run build",
+    "test": "echo \"Tests not implemented yet\" && exit 1",
+    "clean": "rm -rf dist/ build/"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "web-ext": "^7.11.0"
+  },
+  "keywords": [
+    "browser-extension",
+    "clipboard",
+    "productivity",
+    "text-templates"
+  ],
+  "author": "Extension Developer",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "browserslist": [
+    "Chrome >= 88",
+    "Firefox >= 109",
+    "Edge >= 88"
+  ]
+}

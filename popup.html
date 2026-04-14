@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Быстрые фразы</title>
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1 class="app-title">Быстрые фразы</h1>
+        <button class="add-btn" id="addBtn" type="button" title="Добавить фразу">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 5v14M5 12h14"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Добавить
+        </button>
+      </header>
+
+      <main class="app-main">
+        <section class="phrase-list-section">
+          <div id="phraseList" class="phrase-list-container">
+            <!-- Phrase list will be rendered here -->
+          </div>
+        </section>
+
+        <section class="add-form-section">
+          <div id="addFormContainer" class="add-form-container">
+            <!-- Add form will be rendered here -->
+          </div>
+        </section>
+      </main>
+
+      <div id="modal" class="modal">
+        <!-- Modal content will be rendered here -->
+      </div>
+
+      <footer class="app-footer">
+        <div id="notification" class="notification"></div>
+      </footer>
+    </div>
+
+    <script>
+      // Mock Chrome API for testing when not in extension context
+      if (!window.chrome || !window.chrome.storage) {
+        console.log('Setting up Chrome API mock for popup.html');
+        window.chrome = {
+          storage: {
+            sync: {
+              get: (keys, callback) => {
+                console.log('Chrome storage.get called');
+                setTimeout(() => {
+                  callback({
+                    phrases: [
+                      {
+                        id: 'popup1',
+                        title: 'Спасибо',
+                        content: 'Обращайтесь, если потребуется дополнительная помощь.'
+                      },
+                      {
+                        id: 'popup2',
+                        title: 'Выставлен счет',
+                        content:
+                          'Счет на указанный перечень услуг выставлен по вашему запросу: https://www.reg.ru/user/account/balance/bills'
+                      },
+                      {
+                        id: 'popup3',
+                        title: 'Персональные данные',
+                        content:
+                          'Мы не раскрываем персональные данные клиентов по соблюдениям закона № 152-ФЗ «О персональных данных».'
+                      }
+                    ]
+                  });
+                }, 50);
+              },
+              set: (items, callback) => {
+                console.log('Chrome storage.set called with:', items);
+                setTimeout(() => {
+                  if (callback) callback();
+                }, 50);
+              }
+            },
+            onChanged: {
+              addListener: () => {},
+              removeListener: () => {}
+            }
+          },
+          runtime: {
+            lastError: null,
+            getURL: path => `chrome-extension://test-id/${path}`,
+            id: 'test-extension-id'
+          }
+        };
+      }
+    </script>
+    <script src="js/storage.js"></script>
+    <script src="js/clipboard.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
