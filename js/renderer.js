@@ -145,6 +145,9 @@ window.renderEditModal = function(modal, phrase, handlers) {
       </form>
     </div>
   `;
+  
+  // Add the visible class to make the modal appear
+  modal.classList.add('modal--visible');
 
   const form = document.getElementById('editForm');
   const overlay = document.getElementById('modalOverlay');

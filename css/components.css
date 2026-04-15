@@ -376,12 +376,14 @@
     font-size: 12px;
     padding: 10px 12px;
   }
-  
+
   .modal__content {
-    width: 260px;
+    width: 90%;
+    min-height: 300px;
     margin: 0 16px;
+    padding: 20px;
   }
-  
+
   .delete-confirmation__text {
     font-size: 13px;
   }

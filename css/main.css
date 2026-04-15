@@ -173,9 +173,15 @@ body {
   background-color: var(--color-bg-primary);
   border-radius: var(--radius-modal);
   padding: 20px;
-  width: 280px;
-  max-width: 90%;
+  width: 300px;
+  max-width: 95%;
+  min-height: 450px;
   box-shadow: var(--shadow-modal);
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
 }
 
 .modal__title {
@@ -204,8 +210,10 @@ body {
 }
 
 .modal__textarea {
-  min-height: 80px;
+  min-height: 250px;
   resize: vertical;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .modal__actions {

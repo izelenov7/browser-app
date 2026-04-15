@@ -25,7 +25,7 @@ class PhraseApp {
       console.log('Initializing PhraseApp...');
       console.log('Chrome API available:', !!window.chrome);
       console.log('Chrome storage available:', !!(window.chrome && window.chrome.storage));
-      
+
       // Show loading state
       showLoadingState(this.phraseListContainer);
 
@@ -37,7 +37,7 @@ class PhraseApp {
 
       // Initial render
       this.render();
-      
+
       console.log('PhraseApp initialized successfully');
     } catch (error) {
       console.error('Error initializing app:', error);
@@ -183,6 +183,12 @@ class PhraseApp {
       const phrase = this.phrases.find(p => p.id === id);
       if (!phrase) {
         showNotification(this.notification, 'Фраза не найдена', 'error');
+        return;
+      }
+
+      // Ask for confirmation before deleting
+      const confirmed = confirm(`Вы уверены, что хотите удалить фразу "${phrase.title}"?`);
+      if (!confirmed) {
         return;
       }
 
